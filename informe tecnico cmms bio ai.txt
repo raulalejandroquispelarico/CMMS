@@ -1,0 +1,269 @@
+Perfecto, entiendo claramente tu objetivo. Dado que el proyecto CMMS-BioAI ya está avanzado (~50%) y ha crecido en complejidad, es fundamental tener un **Informe Técnico de Diseño** claro, consolidado y comprensible. Este informe servirá como **documento maestro** para que tú, o una IA, puedan retomar y concluir el desarrollo de manera coherente y alineada con la visión original.
+
+Vamos a estructurar este informe técnico, integrando la información de los documentos base, nuestra conversación previa y asegurando que esté completo y listo para guiar la implementación final.
+
+---
+
+# **Informe Técnico de Diseño - CMMS-BioAI**
+
+## **1. Introducción**
+
+Este informe técnico detalla el diseño del sistema **CMMS-BioAI**, un Sistema de Gestión de Mantenimiento Asistido por Computadora de código abierto, con módulos básicos de Inteligencia Artificial, desarrollado específicamente para el contexto boliviano. El objetivo es proporcionar una especificación completa y detallada del sistema, desde la base conceptual hasta el diseño técnico detallado del prototipo funcional, para servir como guía de desarrollo y documentación del sistema.
+
+### **1.1. Objetivo del Proyecto**
+
+Diseñar y desarrollar un prototipo funcional de un Sistema de Gestión de Mantenimiento Asistido por Computadora (CMMS) de código abierto, con módulos básicos de IA para automatización de reportes y sugerencia de acciones, contextualizado a las necesidades y limitaciones tecnológicas de Bolivia. El sistema busca mejorar la disponibilidad del equipamiento médico, la trazabilidad del mantenimiento y la eficiencia del personal técnico biomédico.
+
+### **1.2. Contexto y Motivación**
+
+La gestión del mantenimiento de equipos médicos en Bolivia enfrenta una brecha tecnológica crítica. Predominan registros manuales o dispersos, lo que limita la disponibilidad del equipamiento y la toma de decisiones basada en datos. CMMS-BioAI surge como una solución asequible, adaptada localmente y basada en código abierto, integrando tecnologías emergentes como la IA para mejorar la gestión biomédica.
+
+---
+
+## **2. Marco Teórico y Fundamentación**
+
+Este apartado resume los conceptos clave que sustentan el proyecto, extraídos de los documentos base.
+
+### **2.1. Gestión del Mantenimiento en Equipos Médicos**
+
+*   **Importancia:** Es fundamental para la seguridad del paciente y la disponibilidad del equipo. La OMS estima que hasta el 70% del equipamiento en países en desarrollo puede no estar disponible por problemas de mantenimiento.
+*   **Tipos de Mantenimiento:**
+    *   **Preventivo:** Actividades programadas para prevenir fallas (inspecciones, calibraciones, lubricación).
+    *   **Correctivo:** Actividades realizadas tras la aparición de una falla.
+    *   **Predictivo:** Uso de tecnologías para predecir cuándo ocurrirá una falla.
+*   **Normativas:** Se mencionan estándares internacionales (ISO/IEC 80001, IEC 62301/80601) y el marco regulatorio boliviano (SENASIH, Ley N° 173 de Protección de Datos Personales).
+*   **Desafíos en Bolivia:** Escasez de técnicos calificados, dependencia de repuestos externos, falta de sistemas digitales y recursos limitados.
+
+### **2.2. Sistemas CMMS (Computerized Maintenance Management Systems)**
+
+*   **Definición:** Plataformas tecnológicas para gestionar, supervisar y optimizar actividades de mantenimiento de activos.
+*   **Funcionalidades:** Gestión de activos, órdenes de trabajo, inventario de repuestos, mantenimiento preventivo, historial de mantenimiento, reporting.
+*   **Ventajas:** Mejora la disponibilidad, reduce tiempos muertos, optimiza recursos, facilita el cumplimiento normativo.
+*   **Soluciones:** Comparación entre comerciales (costosas, con soporte) y de código abierto (asequibles, adaptables, con menor soporte inicial). Ejemplos como GLPI, OCS Inventory.
+
+### **2.3. Inteligencia Artificial en Mantenimiento Predictivo**
+
+*   **Conceptos:** Mantenimiento basado en condición (CBM) y predictivo.
+*   **Aplicaciones:** Diagnóstico de fallas, predicción de vida útil, gestión de inventarios, planificación de tareas, generación de reportes automáticos. Se utilizan técnicas como NLP, ML (SVM, redes neuronales).
+*   **Potencial:** Optimización basada en datos históricos y señales en tiempo real.
+
+### **2.4. Software Libre y Código Abierto en el Contexto de la Salud**
+
+*   **Principios:** Libertades de uso, estudio, compartición y modificación.
+*   **Beneficios:** Reducción de costos, adaptabilidad local, soberanía tecnológica, fomento de la innovación.
+*   **Proyectos Ejemplo:** LibreHealth, OpenEMIS, VistA.
+
+### **2.5. Contexto de la Infraestructura Tecnológica y Equipamiento Médico en Bolivia**
+
+*   **Panorama Nacional:** Distribución desigual del equipamiento, dependencia de donaciones, escasez de personal técnico, unidades biomédicas con sistemas obsoletos o inexistentes.
+*   **Necesidades no Cubiertas:** Altos costos de soluciones comerciales, falta de localización (idioma, prácticas), soporte técnico limitado, escasa adaptabilidad.
+
+---
+
+## **3. Especificación de Requisitos**
+
+### **3.1. Requisitos Funcionales (RF)**
+
+Estos requisitos definen *qué* debe hacer el sistema.
+
+*   **RF01 - Gestión de Activos (Equipos Médicos):**
+    *   Registrar, editar, eliminar y consultar información detallada de equipos médicos (ID, nombre, modelo, serial, marca, fecha de compra, ubicación, estado, manual técnico asociado, proveedor, etc.).
+    *   Incluye adjuntar manuales técnicos como archivos locales y estados personalizables.
+
+*   **RF02 - Gestión de Órdenes de Trabajo:**
+    *   Crear, asignar, actualizar estado (pendiente, en curso, completada, cancelada), y cerrar órdenes de trabajo.
+    *   Asociar órdenes a un equipo específico y a un técnico responsable.
+    *   Registrar descripción de la falla, actividades realizadas, repuestos utilizados, tiempo de reparación.
+    *   Integración con el módulo de IA para sugerencias.
+
+*   **RF03 - Mantenimiento Preventivo:**
+    *   Programar tareas de mantenimiento preventivo recurrentes basadas en tiempo (horas, días, meses) o ciclos de uso.
+    *   Generar alertas o recordatorios automáticos antes de la fecha de vencimiento de la tarea.
+    *   Permitir lógica compleja de activación (OR entre horas y días).
+
+*   **RF04 - Gestión de Inventario de Repuestos:**
+    *   Registrar, editar, eliminar y consultar información de repuestos (ID, nombre, código, proveedor, stock actual, stock mínimo, ubicación).
+    *   Actualizar stock al registrar el uso en una orden de trabajo.
+    *   Incluye el número de material del fabricante.
+
+*   **RF05 - Historial de Mantenimiento:**
+    *   Consultar el historial completo de intervenciones (preventivas, correctivas, calibraciones, actualizaciones) para cada equipo.
+    *   Incluye eventos no relacionados con OTs (calibraciones, actualizaciones de firmware).
+    *   Vista extendida con detalles (repuestos, técnicos, acciones).
+
+*   **RF06 - Reporting Básico:**
+    *   Generar reportes estándar (disponibilidad de equipos, costos de mantenimiento por equipo/proveedor, listado de órdenes de trabajo pendientes, historial de un equipo).
+    *   Exportar reportes a formatos como PDF, Excel, CSV, Word.
+
+*   **RF07 - Módulo Básico de IA (Sugerencias):**
+    *   Dado un texto de descripción de una falla ingresado por el técnico, el sistema debe sugerir posibles repuestos o manuales técnicos relevantes.
+    *   Sugerir acciones de mantenimiento (calibración, limpieza, reemplazo de kits).
+    *   Basado en el historial de fallas específicas del equipo.
+
+*   **RF08 - Autenticación y Autorización Básica:**
+    *   Permitir inicio de sesión con credenciales.
+    *   Definir roles básicos (Administrador, Técnico) con permisos diferenciados.
+
+### **3.2. Requisitos No Funcionales (RNF)**
+
+Estos requisitos definen *cómo* debe funcionar el sistema.
+
+*   **RNF01 (Offline-First):** El sistema debe operar completamente funcional en modo *offline-first*.
+*   **RNF02 (Rendimiento):** El sistema debe responder a las operaciones CRUD básicas en menos de 2 segundos en un entorno local típico.
+*   **RNF03 (Portabilidad):** El sistema debe poder instalarse y ejecutarse en diferentes sistemas operativos de escritorio comunes (Windows, Linux).
+*   **RNF04 (Seguridad):** Las contraseñas de los usuarios deben almacenarse de forma segura (hashing). El sistema debe implementar autenticación.
+*   **RNF05 (Usabilidad):** La interfaz de usuario debe ser clara, intuitiva y eficiente para técnicos biomédicos.
+*   **RNF06 (Escalabilidad Futura):** La arquitectura debe permitir futura sincronización multi-sede offline/online.
+*   **RNF07 (Mantenibilidad):** El código fuente debe estar bien documentado y seguir buenas prácticas. Licencia de código abierto (MIT o Apache 2.0).
+*   **RNF08 (Fiabilidad):** Garantizar integridad de datos y manejo correcto de errores.
+*   **RNF09 (Idioma):** Interfaz y documentación en español.
+*   **RNF10 (Recursos del Sistema):** Bajo consumo de recursos del sistema local.
+
+---
+
+## **4. Diseño del Sistema**
+
+### **4.1. Arquitectura General**
+
+CMMS-BioAI se implementa como una aplicación web/del escritorio con un enfoque *offline-first*. La arquitectura sigue un patrón cliente-servidor monolítico local.
+
+*   **Cliente (Frontend):** Interfaz de usuario desarrollada con JavaScript (Vue.js) para proporcionar una experiencia web dinámica y responsiva. Utiliza almacenamiento local (IndexedDB o localStorage) para datos temporales offline si es necesario.
+*   **Servidor (Backend):** Desarrollado en Python utilizando el framework FastAPI. Gestionar la lógica de negocio, la autenticación, las interacciones con la base de datos y expone una API RESTful.
+*   **Base de Datos:** Relacional, SQLite para el prototipo inicial, almacenada localmente en la máquina del usuario. Se considera PostgreSQL para futuras escalas multi-sede.
+*   **Módulo de IA:** Integrado en el backend, utiliza bibliotecas como `scikit-learn` o `sentence-transformers` para procesamiento de lenguaje natural y recuperación de información basada en el historial local.
+
+### **4.2. Modelo de Datos (Diccionario de Datos)**
+
+*(Este es el núcleo del diseño de datos, basado en la conversación previa y alineado con los RF/RNF).*
+
+**Entidades Principales y Atributos:**
+
+1.  **`Usuarios`:** Información de usuarios (ID, username, email, contraseña hasheada, nombre completo, rol, estado activo).
+2.  **`Equipos`:** Información de equipos médicos (ID, nombre_corto, modelo, numero_serie, marca, fecha_adquisicion, registro_sanitario_bolivia, ubicacion_actual, responsable_tecnico_id, proveedor_principal, descripcion, imagen_ruta, estado_id, **calibracion_proxima**).
+    *   *Nota sobre `calibracion_proxima`:* Este campo almacena la **próxima fecha de calibración programada** para el equipo. Es `NULL` si el equipo no requiere calibración o si no hay una próxima fecha definida. Se actualiza automáticamente al completar una tarea de calibración y calcular la siguiente, o manualmente. No reemplaza el historial detallado de calibraciones, que se almacena en `Eventos_Historial`.
+3.  **`Estados_Equipo`:** Catálogo de posibles estados de los equipos (ID, nombre_estado).
+4.  **`Documentos_Asociados`:** Archivos adjuntos a equipos (ID, equipo_id, nombre_original, ruta_archivo, tipo_documento, fecha_adjunto).
+5.  **`Repuestos`:** Inventario de repuestos (ID, nombre_repuesto, numero_material, descripcion, codigo_equivalente, especificaciones_tecnicas, imagen, cantidad_disponible, unidad_medida, ubicacion_almacen, nivel_stock_minimo, proveedor_ultimo, fecha_ultima_entrada, precio_referencia).
+6.  **`Tareas_MP`:** Definición de tareas de mantenimiento preventivo (ID, equipo_tipo_id, titulo, descripcion_detalle, periodicidad_tipo, periodicidad_valor, condiciones_activacion, logica_periodicidad, ultimo_mantenimiento_fecha, contador_acumulado, proxima_fecha_vencimiento_manual, activo, tecnico_asignado_predeterminado_id).
+7.  **`Tareas_MP_Repuestos`:** Relación muchos a muchos entre tareas MP y repuestos sugeridos (tarea_mp_id, repuesto_id, cantidad_requerida).
+8.  **`Tareas_MP_Documentos`:** Relación muchos a muchos entre tareas MP y documentos requeridos (tarea_mp_id, documento_id).
+9.  **`Ordenes_Trabajo`:** Registro de órdenes de trabajo (ID, equipo_id, orden_preventiva_id, estado_id, prioridad, tecnico_asignado_id, fecha_creacion, fecha_vencimiento, tiempo_estimado_horas, titulo, descripcion_falla, acciones_realizadas, categoria_accion, tiempo_real_invertido, costos_adicionales, firma_digital_tecnico).
+10. **`Estados_OT`:** Catálogo de posibles estados de las OTs (ID, nombre_estado).
+11. **`Ot_Repuestos_Utilizados`:** Relación muchos a muchos entre OTs y repuestos usados (orden_trabajo_id, repuesto_id, cantidad_utilizada).
+12. **`Eventos_Historial`:** Registro cronológico de eventos del equipo (ID, equipo_id, tipo_evento, fecha_registro, descripcion_general, tecnico_responsable_id, estado_ot_relacionada, evento_detalle_id, evento_detalle_tipo).
+13. **`Detalles_Evento`:** Detalles específicos de eventos del historial (ID, tipo_detalle, contenido_detalle - JSON).
+
+**Relaciones (Claves Foráneas):**
+
+*   `Equipos.responsable_tecnico_id` -> `Usuarios.id`
+*   `Equipos.estado_id` -> `Estados_Equipo.id`
+*   `Documentos_Asociados.equipo_id` -> `Equipos.id`
+*   `Tareas_MP.equipo_tipo_id` -> `Equipos.id`
+*   `Tareas_MP.tecnico_asignado_predeterminado_id` -> `Usuarios.id`
+*   `Tareas_MP_Repuestos.tarea_mp_id` -> `Tareas_MP.id`
+*   `Tareas_MP_Repuestos.repuesto_id` -> `Repuestos.id`
+*   `Tareas_MP_Documentos.tarea_mp_id` -> `Tareas_MP.id`
+*   `Tareas_MP_Documentos.documento_id` -> `Documentos_Asociados.id`
+*   `Ordenes_Trabajo.equipo_id` -> `Equipos.id`
+*   `Ordenes_Trabajo.orden_preventiva_id` -> `Tareas_MP.id`
+*   `Ordenes_Trabajo.estado_id` -> `Estados_OT.id`
+*   `Ordenes_Trabajo.tecnico_asignado_id` -> `Usuarios.id`
+*   `Ot_Repuestos_Utilizados.orden_trabajo_id` -> `Ordenes_Trabajo.id`
+*   `Ot_Repuestos_Utilizados.repuesto_id` -> `Repuestos.id`
+*   `Eventos_Historial.equipo_id` -> `Equipos.id`
+*   `Eventos_Historial.tecnico_responsable_id` -> `Usuarios.id`
+*   `Eventos_Historial.evento_detalle_id` -> `Detalles_Evento.id`
+
+### **4.3. Diseño de la API (Backend)**
+
+*(Especificación de endpoints RESTful basados en los RF).*
+
+*   **Autenticación (RF08):**
+    *   `POST /token`: Iniciar sesión.
+    *   `GET /api/v1/users/me`: Obtener info del usuario autenticado.
+*   **Gestión de Activos (RF01):**
+    *   `GET /api/v1/equipos`: Listar equipos.
+    *   `POST /api/v1/equipos`: Crear equipo.
+    *   `GET /api/v1/equipos/{equipo_id}`: Obtener equipo.
+    *   `PUT /api/v1/equipos/{equipo_id}`: Actualizar equipo.
+    *   `DELETE /api/v1/equipos/{equipo_id}`: Eliminar equipo.
+*   **Órdenes de Trabajo (RF02):**
+    *   `GET /api/v1/ordenes_trabajo`: Listar OTs.
+    *   `POST /api/v1/ordenes_trabajo`: Crear OT.
+    *   `GET /api/v1/ordenes_trabajo/{ot_id}`: Obtener OT.
+    *   `PUT /api/v1/ordenes_trabajo/{ot_id}`: Actualizar OT.
+    *   `DELETE /api/v1/ordenes_trabajo/{ot_id}`: Eliminar OT.
+*   **Mantenimiento Preventivo (RF03):**
+    *   `GET /api/v1/tareas_mp`: Listar tareas MP.
+    *   `POST /api/v1/tareas_mp`: Crear tarea MP.
+    *   `GET /api/v1/tareas_mp/{tarea_mp_id}`: Obtener tarea MP.
+    *   `PUT /api/v1/tareas_mp/{tarea_mp_id}`: Actualizar tarea MP.
+    *   `GET /api/v1/tareas_mp/programadas`: Obtener tareas próximas a vencer.
+*   **Inventario de Repuestos (RF04):**
+    *   `GET /api/v1/repuestos`: Listar repuestos.
+    *   `POST /api/v1/repuestos`: Crear repuesto.
+    *   `GET /api/v1/repuestos/{repuesto_id}`: Obtener repuesto.
+    *   `PUT /api/v1/repuestos/{repuesto_id}`: Actualizar repuesto.
+    *   `DELETE /api/v1/repuestos/{repuesto_id}`: Eliminar repuesto.
+*   **Historial de Mantenimiento (RF05):**
+    *   `GET /api/v1/historial/equipo/{equipo_id}`: Obtener historial por equipo.
+*   **Reporting (RF06):**
+    *   `GET /api/v1/reportes/generar`: Generar reporte (con parámetros de tipo, filtros, formato).
+*   **Módulo de IA (RF07):**
+    *   `POST /api/v1/ia/sugerencias`: Obtener sugerencias basadas en descripción de falla.
+
+*(Todos los endpoints protegidos requieren autenticación JWT).*
+
+### **4.4. Diseño de la Interfaz de Usuario (UI/UX - Frontend)**
+
+*(Descripción de vistas principales basadas en RF y conversación previa).*
+
+*   **Login:** Formulario de usuario/contraseña.
+*   **Dashboard:** Vista general con métricas y acceso rápido.
+*   **Lista/Edición de Equipos (RF01):** Tabla con filtros y formulario de creación/edición.
+*   **Lista/Edición de Órdenes de Trabajo (RF02):** Tabla con filtros y formulario con campos para falla, acciones, repuestos, integración con IA.
+*   **Vista de Historial por Equipo (RF05):** Cronología de eventos para un equipo específico.
+*   **Lista/Edición de Repuestos (RF04):** Gestión del inventario.
+*   **Vista de Reportes (RF06):** Interfaz para seleccionar tipo y filtros de reporte.
+
+### **4.5. Estrategia de Implementación (Planificación Preliminar)**
+
+*(Resumen de iteraciones sugeridas para completar el prototipo).*
+
+*   **Iteración 1:** Configuración del entorno, modelos de datos básicos (Usuarios, Equipos), autenticación (RF08), CRUD Equipos (RF01).
+*   **Iteración 2:** Modelos/CRUD Órdenes de Trabajo (RF02), Historial (RF05), Repuestos (RF04), integración básica.
+*   **Iteración 3:** Mantenimiento Preventivo (RF03), Reporting (RF06), estructura base del Módulo de IA (RF07), refinamiento UI.
+*   **Iteración 4:** Implementación específica del Módulo de IA (NLP, recuperación de sugerencias), pruebas, documentación final.
+
+---
+
+## **5. Análisis Crítico del Diseño**
+
+*   **Ventajas:** El diseño es coherente con los objetivos del proyecto, los RF/RNF y el marco teórico. Utiliza tecnologías de código abierto y está orientado a la realidad boliviana. La arquitectura *offline-first* es adecuada. La integración de IA es gradual y realista para un prototipo.
+*   **Consideraciones Éticas/Regulatorias:** El sistema se alinea con la filosofía de software abierto y la Ley N° 173 de Protección de Datos Personales (aunque no gestiona datos personales sensibles directamente, se considera en el diseño). Las sugerencias de IA son asistenciales.
+*   **Limitaciones del Diseño Actual:** El modelo de datos para el historial (`Eventos_Historial` con `contenido_detalle` en JSON) es flexible pero puede requerir más estandarización si se pretende hacer análisis complejo en el futuro. La integración de IA en esta fase es básica y se basa en similitud o reglas simples, no en modelos predictivos complejos.
+
+---
+
+## **6. Conclusiones del Diseño**
+
+El diseño técnico de CMMS-BioAI proporciona una base sólida y completa para la implementación del prototipo funcional. Se han definido claramente los requisitos, la arquitectura, el modelo de datos, la API y la UI, alineados con los objetivos del proyecto y el contexto boliviano. El diseño es viable técnicamente y económico, utilizando tecnologías accesibles y libres. Este informe sirve como hoja de ruta para concluir el desarrollo del prototipo.
+
+---
+
+## **7. Falta Algo en el Diseño?**
+
+Hasta este punto, el diseño cubre lo esencial para la implementación del prototipo funcional. Sin embargo, para una visión más completa y futura expansión, se podrían considerar (aunque no sean estrictamente necesarios para el prototipo actual):
+
+1.  **Configuración del Proyecto:** Incluir archivos de configuración de ejemplo (`config.py`, `.env`, `requirements.txt`, `package.json`).
+2.  **Manejo de Logs:** Definir cómo se registrarán las acciones del sistema para auditoría y diagnóstico.
+3.  **Manejo de Errores Global:** Estrategia para capturar y reportar errores de forma coherente en backend y frontend.
+4.  **Documentación de la API:** Confirmar que FastAPI genere Swagger UI y ReDoc correctamente para todos los endpoints.
+5.  **Tests Unitarios/Integración:** Estrategia básica de pruebas para los componentes críticos (aunque no sea obligatorio para el prototipo, es buena práctica).
+6.  **Guía de Implementación Rápida:** Incluir un `README.md` actualizado con instrucciones claras para clonar, configurar y ejecutar el proyecto localmente.
+7.  **Consideraciones de Seguridad Adicional:** Aunque se menciona hashing de contraseñas y JWT, se podrían especificar prácticas como CORS, sanitización de entradas, etc. (FastAPI tiene muchas medidas por defecto).
+8.  **Gestión de Versiones:** Considerar el uso de Git tags o una estrategia simple para versionar el prototipo.
+
+**En resumen:** El diseño presentado es **suficiente y funcional** para implementar el prototipo CMMS-BioAI según los RF/RNF definidos. Los puntos adicionales mencionados en el numeral 7 son *mejoras* o *consideraciones* para robustecer el sistema en fases posteriores o para entornos de producción más exigentes, pero no son requisitos imprescindibles para concluir el prototipo funcional actual.
+
+Este informe técnico debería servir como base sólida para que tú o una IA continúen con la implementación.
